@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Macro-F1 (mean ± std over folds × seeds) under purged blocked time-series CV. Bold: best per dataset. †: significantly lower than sTAB-Net (Wilcoxon, Holm, p<0.05).}
+\label{tab:main}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model & SD-VANET & SD-SCADA & InSDN & Avg. rank \\
+\midrule
+sTAB-Net & 0.885 $\pm$ 0.125 & 0.381 $\pm$ 0.193 & 0.960 $\pm$ 0.042 & 6.67 \\
+FT-Transformer & 0.868 $\pm$ 0.138 & 0.397 $\pm$ 0.154 & 0.969 $\pm$ 0.042 & 7.33 \\
+TabM & 0.872 $\pm$ 0.127 & 0.436 $\pm$ 0.129 & 0.953 $\pm$ 0.048 & 7.33 \\
+ResMLP & 0.872 $\pm$ 0.118 & 0.413 $\pm$ 0.186 & 0.944 $\pm$ 0.071 & 8.00 \\
+DeepMLP & 0.871 $\pm$ 0.121 & 0.333 $\pm$ 0.152 & 0.932 $\pm$ 0.054 & 10.33 \\
+WinTransformer & 0.869 $\pm$ 0.117 & 0.464 $\pm$ 0.159 & 0.949 $\pm$ 0.066 & 8.00 \\
+RealMLP & 0.868 $\pm$ 0.130 & 0.534 $\pm$ 0.144 & 0.963 $\pm$ 0.036 & 7.00 \\
+LogReg & \textbf{0.921 $\pm$ 0.101} & 0.500 $\pm$ 0.152 & 0.944 $\pm$ 0.035 & 5.67 \\
+RandomForest & 0.865 $\pm$ 0.131 & \textbf{0.613 $\pm$ 0.183} & 0.966 $\pm$ 0.032 & 5.67 \\
+XGBoost & 0.872 $\pm$ 0.130 & 0.585 $\pm$ 0.194 & 0.968 $\pm$ 0.031 & 4.00 \\
+LightGBM & 0.848 $\pm$ 0.138 & 0.596 $\pm$ 0.174 & 0.973 $\pm$ 0.030 & 5.33 \\
+CatBoost & 0.879 $\pm$ 0.107 & 0.570 $\pm$ 0.177 & \textbf{0.975 $\pm$ 0.032} & 2.67 \\
+\bottomrule
+\end{tabular}
+\end{table}

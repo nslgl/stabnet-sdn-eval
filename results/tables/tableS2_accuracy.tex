@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Accuracy under blocked CV.}
+\label{tab:acc}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model & SD-VANET & SD-SCADA & InSDN & Avg. rank \\
+\midrule
+sTAB-Net & 0.909 $\pm$ 0.098 & 0.436 $\pm$ 0.156 & 0.961 $\pm$ 0.039 & 6.67 \\
+FT-Transformer & 0.892 $\pm$ 0.113 & 0.445 $\pm$ 0.131 & 0.971 $\pm$ 0.039 & 7.67 \\
+TabM & 0.896 $\pm$ 0.104 & 0.482 $\pm$ 0.093 & 0.955 $\pm$ 0.047 & 7.33 \\
+ResMLP & 0.898 $\pm$ 0.093 & 0.464 $\pm$ 0.156 & 0.946 $\pm$ 0.068 & 8.00 \\
+DeepMLP & 0.896 $\pm$ 0.098 & 0.396 $\pm$ 0.118 & 0.934 $\pm$ 0.052 & 10.33 \\
+WinTransformer & 0.894 $\pm$ 0.095 & 0.513 $\pm$ 0.142 & 0.951 $\pm$ 0.063 & 8.00 \\
+RealMLP & 0.895 $\pm$ 0.103 & 0.551 $\pm$ 0.136 & 0.964 $\pm$ 0.035 & 6.33 \\
+LogReg & \textbf{0.937 $\pm$ 0.079} & 0.507 $\pm$ 0.155 & 0.945 $\pm$ 0.034 & 6.33 \\
+RandomForest & 0.891 $\pm$ 0.106 & \textbf{0.621 $\pm$ 0.157} & 0.967 $\pm$ 0.030 & 5.67 \\
+XGBoost & 0.899 $\pm$ 0.104 & 0.593 $\pm$ 0.166 & 0.969 $\pm$ 0.029 & 3.67 \\
+LightGBM & 0.876 $\pm$ 0.113 & 0.607 $\pm$ 0.141 & 0.974 $\pm$ 0.029 & 5.33 \\
+CatBoost & 0.905 $\pm$ 0.084 & 0.581 $\pm$ 0.149 & \textbf{0.976 $\pm$ 0.031} & 2.67 \\
+\bottomrule
+\end{tabular}
+\end{table}

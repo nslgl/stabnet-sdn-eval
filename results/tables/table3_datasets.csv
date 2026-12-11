@@ -1,0 +1,4 @@
+Dataset,Records,Unique records,Conflicting records,Features,Classes,Class distribution,Removed columns
+SD-VANET,17759,10867,0,21,4,"ICMP: 3597, Normal: 6806, TCP: 3739, UDP: 3617",9
+SD-SCADA,5652,4103,749,50,4,"Normal: 1404, TCP: 1476, UDP: 1584, ICMP: 1188",25
+InSDN,44118,31039,0,65,4,"DDoS: 11086, DoS: 10724, Normal: 11404, Probe: 10904",6

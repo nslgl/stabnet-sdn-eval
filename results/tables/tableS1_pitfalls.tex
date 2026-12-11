@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Effect of evaluation pitfalls on macro-F1.}
+\label{tab:pitfalls}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Dataset & Model & Original pipeline & Clean + random split & Clean + blocked CV & Clean + temporal split \\
+\midrule
+InSDN & RandomForest & 1.000 $\pm$ 0.000 & 0.999 $\pm$ 0.000 & 0.966 $\pm$ 0.032 & 1.000 $\pm$ 0.000 \\
+InSDN & sTAB-Net & 1.000 $\pm$ 0.000 & 0.999 $\pm$ 0.000 & 0.960 $\pm$ 0.042 & 0.947 $\pm$ 0.074 \\
+SD-VANET & RandomForest & 0.999 $\pm$ 0.000 & 0.999 $\pm$ 0.000 & 0.865 $\pm$ 0.131 & 0.759 $\pm$ 0.006 \\
+SD-VANET & sTAB-Net & 0.975 $\pm$ 0.012 & 0.980 $\pm$ 0.011 & 0.885 $\pm$ 0.125 & 0.765 $\pm$ 0.000 \\
+SD-SCADA & RandomForest & 1.000 $\pm$ 0.000 & 0.762 $\pm$ 0.012 & 0.613 $\pm$ 0.183 & 0.300 $\pm$ 0.002 \\
+SD-SCADA & sTAB-Net & 1.000 $\pm$ 0.000 & 0.751 $\pm$ 0.013 & 0.381 $\pm$ 0.193 & 0.205 $\pm$ 0.089 \\
+\bottomrule
+\end{tabular}
+\end{table}

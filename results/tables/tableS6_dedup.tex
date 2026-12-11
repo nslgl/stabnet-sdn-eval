@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Macro-F1 (mean ± std over five folds) under blocked CV after removing exact duplicates and feature vectors with conflicting labels.}
+\label{tab:dedup}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Model & SD-VANET & SD-SCADA & InSDN & Avg. rank \\
+\midrule
+sTAB-Net & 0.936 $\pm$ 0.063 & 0.529 $\pm$ 0.165 & 0.926 $\pm$ 0.096 & 5.33 \\
+FT-Transformer & 0.917 $\pm$ 0.088 & 0.554 $\pm$ 0.167 & 0.922 $\pm$ 0.073 & 6.00 \\
+TabM & 0.910 $\pm$ 0.093 & 0.399 $\pm$ 0.201 & 0.849 $\pm$ 0.180 & 10.67 \\
+ResMLP & 0.904 $\pm$ 0.116 & 0.453 $\pm$ 0.196 & 0.872 $\pm$ 0.180 & 10.00 \\
+DeepMLP & \textbf{0.940 $\pm$ 0.080} & 0.427 $\pm$ 0.078 & 0.844 $\pm$ 0.181 & 8.00 \\
+WinTransformer & 0.923 $\pm$ 0.063 & 0.449 $\pm$ 0.173 & 0.882 $\pm$ 0.149 & 7.67 \\
+RealMLP & 0.911 $\pm$ 0.086 & 0.518 $\pm$ 0.110 & 0.934 $\pm$ 0.071 & 6.00 \\
+LogReg & 0.916 $\pm$ 0.079 & 0.661 $\pm$ 0.181 & 0.900 $\pm$ 0.064 & 6.33 \\
+RandomForest & 0.910 $\pm$ 0.067 & 0.726 $\pm$ 0.184 & 0.942 $\pm$ 0.066 & 4.00 \\
+XGBoost & 0.937 $\pm$ 0.038 & 0.719 $\pm$ 0.180 & 0.932 $\pm$ 0.075 & 3.00 \\
+LightGBM & 0.843 $\pm$ 0.102 & \textbf{0.733 $\pm$ 0.178} & 0.929 $\pm$ 0.081 & 6.00 \\
+CatBoost & 0.905 $\pm$ 0.078 & 0.717 $\pm$ 0.178 & \textbf{0.959 $\pm$ 0.061} & 5.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
