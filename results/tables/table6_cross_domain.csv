@@ -1,3 +1,0 @@
-Source → Target,FT-Transformer,LightGBM,RandomForest,XGBoost,sTAB-Net
-SD-VANET → SD-SCADA,0.165 ± 0.063,0.141 ± 0.000,0.166 ± 0.018,0.141 ± 0.000,0.150 ± 0.018
-SD-SCADA → SD-VANET,0.090 ± 0.003,0.058 ± 0.000,0.100 ± 0.010,0.112 ± 0.045,0.100 ± 0.004
