@@ -1,0 +1,9 @@
+dataset_disp,model,instant_aligned
+SD-SCADA,CatBoost,0.549 ± 0.136
+SD-SCADA,FT-Transformer,0.383 ± 0.172
+SD-SCADA,LightGBM,0.493 ± 0.187
+SD-SCADA,LogReg,0.454 ± 0.135
+SD-SCADA,RandomForest,0.545 ± 0.145
+SD-SCADA,TabM,0.426 ± 0.185
+SD-SCADA,XGBoost,0.538 ± 0.160
+SD-SCADA,sTAB-Net,0.427 ± 0.174

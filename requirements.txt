@@ -3,9 +3,9 @@ pandas
 scipy
 scikit-learn
 torch
-matplotlib
-openpyxl
 xgboost
 lightgbm
 catboost
 pytabkit
+matplotlib
+openpyxl

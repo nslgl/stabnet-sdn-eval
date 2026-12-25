@@ -1,0 +1,5 @@
+dataset,records,conflicting,share,ceiling_acc,ceiling_macro_f1,pairs
+SD-VANET,17759,0,0.0,1.0,1.0,
+SD-SCADA,5652,749,13.3,0.944,0.947,Normal / UDP: 749
+InSDN,44118,0,0.0,1.0,1.0,
+SDN-MV,42933,0,0.0,1.0,1.0,

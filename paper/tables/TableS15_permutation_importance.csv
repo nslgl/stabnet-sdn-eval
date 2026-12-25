@@ -1,0 +1,209 @@
+dataset,feature,rf,stab
+SD-VANET,mn_bytes,0.0083,0.0169
+SD-VANET,ifinucastpkts,-0.001,0.0035
+SD-VANET,ifoututilization,0.0,-0.0
+SD-VANET,ifoutpkts,-0.0001,0.0
+SD-VANET,ifindiscards,0.0019,0.0001
+SD-VANET,ifoutucastpkts,-0.0001,-0.0
+SD-VANET,ifinutilization,0.0021,0.0047
+SD-VANET,ifinoctets,0.0049,0.0035
+SD-VANET,ifoutoctets,0.0,-0.0001
+SD-VANET,ifinpkts,0.0015,-0.0004
+SD-VANET,ovs_dp_missrate,0.0,-0.0003
+SD-VANET,app_usertime,0.0752,0.0358
+SD-VANET,app_systemtime,0.0631,0.0649
+SD-VANET,ovs_dp_hits,0.0002,0.0044
+SD-VANET,ovs_dp_masks,0.0019,0.0018
+SD-VANET,ovs_dp_hitrate,-0.0023,0.004
+SD-VANET,app_mem_used,0.2824,0.293
+SD-VANET,ovs_dp_maskhitsperpacket,-0.0165,0.0121
+SD-VANET,ovs_mask_hits,0.0218,-0.0155
+SD-VANET,ovs_dp_flows,-0.0064,0.0003
+SD-VANET,ovs_dp_misses,-0.0002,0.0021
+SD-SCADA,Avaialble_Byteswin_mem,0.0,0.0035
+SD-SCADA,Bytes_Received_persecwin_net,0.0,-0.0004
+SD-SCADA,Bytes_Sent_persecwin_net,0.0,0.0208
+SD-SCADA,Cache_Faults_persecwin_mem,0.0,0.0021
+SD-SCADA,Context_Switches_persecwin_system,0.0,0.0059
+SD-SCADA,Current_Disk_Queue_Lengthwin_disk,0.0,0.005
+SD-SCADA,currentmodbus,0.0,-0.0017
+SD-SCADA,Demand_Zero_Faults_persecwin_mem,0.0,0.0049
+SD-SCADA,packets_received_persecwin,0.0,0.0015
+SD-SCADA,packets_sent_persecwin,0.0,0.0027
+SD-SCADA,page_faults_persecwin,0.0,-0.0036
+SD-SCADA,pages_persecwin_mem,0.0,0.0014
+SD-SCADA,percent_Disk_Read_Timewin_diskreversevm,0.0,-0.0043
+SD-SCADA,percent_disk_timewin_disk,0.0,-0.0121
+SD-SCADA,percent_disk_write_timewin_disk,0.0,0.0099
+SD-SCADA,percent_idle_timewin_cpu,0.0,0.0
+SD-SCADA,percent_idle_timewin_disk,0.0,0.0
+SD-SCADA,percent_interrupt_timewin_cpu,0.0,-0.006
+SD-SCADA,percent_privileged_timewin_cpu,0.0,-0.0097
+SD-SCADA,percent_processor_timewin_cpu,0.0,-0.0077
+SD-SCADA,percent_user_timewin_cpu,0.0,-0.001
+SD-SCADA,pool_nonpaged_byteswin_mem,0.0,-0.0057
+SD-SCADA,pool_paged_byteswin_mem,0.0,0.0012
+SD-SCADA,processor_queue_lengthwin_system,0.0,-0.0102
+SD-SCADA,app_mem_used,0.0,0.0044
+SD-SCADA,app_systemtime,0.0,-0.0016
+SD-SCADA,app_usertime,0.0,-0.0027
+SD-SCADA,ifinmulticastpkts,0.2156,0.0027
+SD-SCADA,ifinoctets,0.0,0.0
+SD-SCADA,ifinpkts,0.1813,0.0996
+SD-SCADA,ifinucastpkts,0.0,0.0
+SD-SCADA,ifinutilization,0.0,0.0
+SD-SCADA,ifoutdiscards,0.0,-0.0004
+SD-SCADA,ifouterrors,0.0,0.0
+SD-SCADA,ifoutoctets,0.0,0.0
+SD-SCADA,ifoutpkts,0.0,0.0
+SD-SCADA,ifoutucastpkts,0.0,0.0
+SD-SCADA,ifoututilization,0.0,0.0
+SD-SCADA,ovs_dp_flows,0.0,0.0026
+SD-SCADA,ovs_dp_hitrate,0.0,-0.0009
+SD-SCADA,ovs_dp_hits,0.0,0.0039
+SD-SCADA,ovs_dp_lost,0.0,-0.0138
+SD-SCADA,ovs_dp_maskhitsperpacket,0.0,0.0014
+SD-SCADA,ovs_dp_masks,0.0,-0.0041
+SD-SCADA,ovs_dp_misses,0.0,-0.0063
+SD-SCADA,ovs_dp_missrate,0.0,-0.0013
+SD-SCADA,ovs_mask_hits,0.0,-0.0054
+SD-SCADA,System_Calls_persecwin_system,0.0,0.0101
+SD-SCADA,Transition_Faults_persecwin_memreversevmMemory,0.0,-0.0062
+SD-SCADA,usage_idle_cpu_total,0.0,-0.0018
+InSDN,Protocol,-0.0001,-0.0116
+InSDN,Flow Duration,-0.0007,0.01
+InSDN,Tot Fwd Pkts,-0.0015,-0.0087
+InSDN,Tot Bwd Pkts,-0.0015,-0.006
+InSDN,TotLen Fwd Pkts,-0.0004,-0.027
+InSDN,TotLen Bwd Pkts,-0.0005,-0.0132
+InSDN,Fwd Pkt Len Max,0.0,-0.0297
+InSDN,Fwd Pkt Len Min,0.0,0.0035
+InSDN,Fwd Pkt Len Mean,-0.0003,0.1146
+InSDN,Fwd Pkt Len Std,0.0,-0.0197
+InSDN,Bwd Pkt Len Max,-0.0004,-0.0146
+InSDN,Bwd Pkt Len Min,-0.0002,-0.0013
+InSDN,Bwd Pkt Len Mean,-0.0004,0.0111
+InSDN,Bwd Pkt Len Std,-0.0001,-0.0126
+InSDN,Flow Byts/s,-0.0005,0.0155
+InSDN,Flow Pkts/s,-0.0006,-0.0234
+InSDN,Flow IAT Mean,-0.0007,0.0148
+InSDN,Flow IAT Std,-0.0007,0.0087
+InSDN,Flow IAT Max,-0.0006,-0.0121
+InSDN,Flow IAT Min,-0.0007,0.0176
+InSDN,Fwd IAT Tot,-0.0006,-0.0134
+InSDN,Fwd IAT Mean,-0.0001,0.0062
+InSDN,Fwd IAT Std,0.0,0.0077
+InSDN,Fwd IAT Max,0.0001,0.0145
+InSDN,Fwd IAT Min,-0.0005,0.008
+InSDN,Bwd IAT Tot,-0.0005,0.0201
+InSDN,Bwd IAT Mean,-0.0007,0.0111
+InSDN,Bwd IAT Std,-0.0003,-0.0092
+InSDN,Bwd IAT Max,-0.0007,0.0162
+InSDN,Bwd IAT Min,0.0039,-0.0211
+InSDN,Bwd PSH Flags,-0.0,-0.0017
+InSDN,Bwd URG Flags,0.0,0.0
+InSDN,Fwd Header Len,0.039,0.0119
+InSDN,Bwd Header Len,0.0347,0.155
+InSDN,Fwd Pkts/s,-0.0006,0.0109
+InSDN,Bwd Pkts/s,-0.0004,-0.0067
+InSDN,Pkt Len Min,-0.0001,-0.0054
+InSDN,Pkt Len Max,-0.0004,0.0241
+InSDN,Pkt Len Mean,-0.0006,0.0107
+InSDN,Pkt Len Std,-0.0004,0.0091
+InSDN,Pkt Len Var,-0.0007,-0.0177
+InSDN,FIN Flag Cnt,-0.0001,0.0199
+InSDN,SYN Flag Cnt,-0.0001,-0.0283
+InSDN,RST Flag Cnt,-0.0002,0.0003
+InSDN,PSH Flag Cnt,0.0,-0.0011
+InSDN,ACK Flag Cnt,0.0015,-0.0143
+InSDN,URG Flag Cnt,0.0,0.0
+InSDN,Down/Up Ratio,-0.0006,-0.0052
+InSDN,Pkt Size Avg,-0.0005,0.0018
+InSDN,Fwd Seg Size Avg,-0.0002,-0.0299
+InSDN,Bwd Seg Size Avg,-0.0004,0.0243
+InSDN,Subflow Fwd Pkts,-0.0006,0.0083
+InSDN,Subflow Fwd Byts,0.0001,-0.023
+InSDN,Subflow Bwd Pkts,-0.0018,-0.0143
+InSDN,Subflow Bwd Byts,-0.0004,-0.0078
+InSDN,Init Bwd Win Byts,0.036,0.317
+InSDN,Fwd Act Data Pkts,0.0001,0.0103
+InSDN,Active Mean,0.0,0.0048
+InSDN,Active Std,0.0001,0.0013
+InSDN,Active Max,0.0,0.0059
+InSDN,Active Min,0.0,0.0048
+InSDN,Idle Mean,0.0,0.0084
+InSDN,Idle Std,0.0,-0.0025
+InSDN,Idle Max,0.0,-0.0064
+InSDN,Idle Min,-0.0003,-0.0076
+SDN-MV,Protocol,0.0002,-0.0004
+SDN-MV,Flow Duration,0.0029,0.0335
+SDN-MV,Total Fwd Packet,0.001,0.0034
+SDN-MV,Total Bwd packets,-0.0005,-0.0008
+SDN-MV,Total Length of Fwd Packet,0.0001,0.0
+SDN-MV,Total Length of Bwd Packet,0.0,0.0001
+SDN-MV,Fwd Packet Length Max,0.0003,0.0005
+SDN-MV,Fwd Packet Length Min,0.0,0.0
+SDN-MV,Fwd Packet Length Mean,0.0004,0.0001
+SDN-MV,Fwd Packet Length Std,0.0,-0.0
+SDN-MV,Bwd Packet Length Max,0.0001,-0.0002
+SDN-MV,Bwd Packet Length Min,-0.0001,0.0001
+SDN-MV,Bwd Packet Length Mean,0.0,0.0002
+SDN-MV,Bwd Packet Length Std,0.0,-0.0004
+SDN-MV,Flow Bytes/s,-0.0005,0.0008
+SDN-MV,Flow Packets/s,0.0002,0.0004
+SDN-MV,Flow IAT Mean,0.0032,0.0009
+SDN-MV,Flow IAT Std,0.0006,-0.0013
+SDN-MV,Flow IAT Max,-0.0011,-0.0008
+SDN-MV,Flow IAT Min,-0.0003,0.0011
+SDN-MV,Fwd IAT Total,-0.0001,-0.0
+SDN-MV,Fwd IAT Mean,-0.0,0.0005
+SDN-MV,Fwd IAT Std,0.0001,0.0003
+SDN-MV,Fwd IAT Max,0.0004,0.0011
+SDN-MV,Fwd IAT Min,0.0002,-0.0006
+SDN-MV,Bwd IAT Total,0.0001,0.0002
+SDN-MV,Bwd IAT Mean,0.0003,0.0
+SDN-MV,Bwd IAT Std,0.0,0.0001
+SDN-MV,Bwd IAT Max,-0.0001,0.0004
+SDN-MV,Bwd IAT Min,0.0001,0.0
+SDN-MV,Fwd PSH Flags,0.0,0.0
+SDN-MV,Fwd Header Length,-0.0001,0.0007
+SDN-MV,Bwd Header Length,-0.0002,0.0004
+SDN-MV,Fwd Packets/s,-0.0009,0.0001
+SDN-MV,Bwd Packets/s,0.0024,-0.0012
+SDN-MV,Packet Length Min,-0.0002,0.0098
+SDN-MV,Packet Length Max,0.0001,0.0093
+SDN-MV,Packet Length Mean,0.0002,0.0007
+SDN-MV,Packet Length Std,-0.0001,0.0
+SDN-MV,Packet Length Variance,-0.0001,-0.0003
+SDN-MV,FIN Flag Count,0.0009,0.0021
+SDN-MV,SYN Flag Count,0.0006,0.0001
+SDN-MV,RST Flag Count,0.0,0.0
+SDN-MV,PSH Flag Count,0.0,-0.0005
+SDN-MV,ACK Flag Count,-0.0005,-0.0001
+SDN-MV,Down/Up Ratio,0.0,-0.0007
+SDN-MV,Average Packet Size,-0.0002,0.0014
+SDN-MV,Fwd Segment Size Avg,-0.0003,0.0004
+SDN-MV,Bwd Segment Size Avg,0.0001,-0.0001
+SDN-MV,Bwd Bytes/Bulk Avg,-0.0,0.0011
+SDN-MV,Bwd Packet/Bulk Avg,0.0003,0.0006
+SDN-MV,Bwd Bulk Rate Avg,0.0001,0.0076
+SDN-MV,Subflow Fwd Packets,-0.0004,0.0
+SDN-MV,Subflow Fwd Bytes,0.0,-0.0001
+SDN-MV,Subflow Bwd Packets,-0.0001,-0.0001
+SDN-MV,Subflow Bwd Bytes,0.0,0.0
+SDN-MV,FWD Init Win Bytes,0.0,0.0283
+SDN-MV,Bwd Init Win Bytes,-0.001,0.0645
+SDN-MV,Fwd Act Data Pkts,-0.0001,0.0021
+SDN-MV,Fwd Seg Size Min,-0.0,0.0002
+SDN-MV,Active Mean,0.0,0.0002
+SDN-MV,Active Std,0.0,0.0
+SDN-MV,Active Max,0.0001,0.0012
+SDN-MV,Active Min,0.0001,0.0003
+SDN-MV,Idle Mean,0.0,0.0
+SDN-MV,Idle Std,0.0,0.0
+SDN-MV,Idle Max,0.0,0.0001
+SDN-MV,Idle Min,0.0,0.0006
+SDN-MV,Src_IP_Entropy,0.0274,0.0305
+SDN-MV,Dst_IP_Entropy,0.0335,0.0368
+SDN-MV,Dst_Port_Entropy,0.0213,0.0149
+SDN-MV,Src_Port_Entropy,0.0528,0.1215

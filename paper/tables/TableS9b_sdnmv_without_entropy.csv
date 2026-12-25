@@ -1,0 +1,4 @@
+dataset_disp,model,blocked_cv,cross_session
+SDN-MV,RandomForest,0.841 ± 0.037,0.821 ± 0.000
+SDN-MV,XGBoost,0.846 ± 0.049,0.818 ± 0.000
+SDN-MV,sTAB-Net,0.842 ± 0.056,0.815 ± 0.001

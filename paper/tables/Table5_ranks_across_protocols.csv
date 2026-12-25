@@ -1,0 +1,15 @@
+Model,Blocked CV,Expanding window,De-duplicated,Forward split,Independent session (SDN-MV),Mean rank
+RealMLP,3.50,,3.75,6.00,2.0,3.81
+FT-Transformer,5.75,4.00,2.75,7.00,3.0,4.50
+sTAB-Net,5.50,3.00,2.75,8.25,5.0,4.90
+XGBoost,8.75,9.75,5.50,7.25,1.0,6.45
+TabM,7.25,5.25,10.25,6.25,7.0,7.20
+CatBoost,7.50,7.25,7.00,7.25,8.0,7.40
+SCARF-MLP,7.75,7.00,10.75,8.25,4.0,7.55
+ResMLP,7.25,6.00,9.50,6.25,9.0,7.60
+LightGBM,9.25,8.00,9.50,7.00,6.0,7.95
+WinGRU,7.75,5.50,9.25,5.75,13.0,8.25
+DeepMLP,10.00,6.00,9.00,7.50,10.0,8.50
+RandomForest,8.00,10.50,6.25,9.00,11.0,8.95
+WinTransformer,8.25,7.50,9.00,7.25,14.0,9.20
+LogReg,8.50,11.25,9.75,12.00,12.0,10.70

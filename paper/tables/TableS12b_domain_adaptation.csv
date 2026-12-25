@@ -1,0 +1,7 @@
+dataset_disp,model,coral,per_domain_stats,source_stats
+SD-SCADA → SD-VANET,RandomForest,0.100 ± 0.002,0.006 ± 0.002,0.102 ± 0.001
+SD-SCADA → SD-VANET,XGBoost,0.125 ± 0.008,0.138 ± 0.000,0.095 ± 0.000
+SD-SCADA → SD-VANET,sTAB-Net,0.058 ± 0.015,0.100 ± 0.075,0.069 ± 0.029
+SD-VANET → SD-SCADA,RandomForest,0.103 ± 0.001,0.119 ± 0.000,0.170 ± 0.010
+SD-VANET → SD-SCADA,XGBoost,0.104 ± 0.001,0.087 ± 0.000,0.141 ± 0.000
+SD-VANET → SD-SCADA,sTAB-Net,0.139 ± 0.027,0.125 ± 0.017,0.241 ± 0.059

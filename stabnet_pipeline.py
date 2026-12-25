@@ -2,19 +2,23 @@
 sTAB-Net -- leakage-aware evaluation of DDoS detectors on SDN traffic
 =====================================================================
 
-One script runs every model and writes all tables (CSV + LaTeX) and figures (SVG) of the paper
-"Are near-perfect SDN intrusion detection results real? A leakage-aware evaluation of a
-compact self-attentive tabular network".
+One script runs every model and writes the main tables (CSV + LaTeX) and figures (SVG) of the paper
+"Rethinking the evaluation of SDN DDoS detectors: leakage, temporal dependence and a compact
+self-attentive tabular network".
 
-Datasets  : SD-VANET (MobileSDNnet.xlsx), SD-SCADA (SDN_SCADAnet.xlsx), InSDN (public)
+Datasets  : SD-VANET (MobileSDNnet.xlsx), SD-SCADA (SDN_SCADAnet.xlsx), InSDN (public),
+            SDN-MV-Entropy (public; first session for all protocols, second session = independent test)
 Protocols : blocked_cv (primary: per-class contiguous time blocks, purged, rotated)
             temporal   (forward split: last 20% of every class session is test)
+            cross_session (SDN-MV: train on session 1, test on the entire session 2)
             random     (reported only to quantify how much it inflates results)
 Analyses  : evaluation pitfalls ("original pipeline": identifiers kept, random split, and for
             SD-SCADA the label column left among the features), duplicate-controlled
             evaluation, cross-domain transfer SD-VANET <-> SD-SCADA, ablation, efficiency
-Models    : sTAB-Net (+5 ablations), FT-Transformer, TabM, ResMLP, DeepMLP, WinTransformer,
-            RealMLP (pytabkit), LogReg, RandomForest, XGBoost, LightGBM, CatBoost
+Models    : sTAB-Net (+5 ablations), FT-Transformer, TabM, ResMLP, DeepMLP, WinTransformer, WinGRU,
+            SCARF-MLP, RealMLP (pytabkit), LogReg, RandomForest, XGBoost, LightGBM, CatBoost
+            All models are fitted on the same training partition (--classical-fit train, default);
+            --classical-fit train+val reproduces the unequal data budget of the first version.
 
 Usage
 -----
@@ -76,6 +80,15 @@ DATASETS = {
         # BFA/BOTNET/U2R/Web-Attack have too few flows for 5 time blocks per class -> excluded
         keep_classes=["Normal", "DoS", "DDoS", "Probe"],
         max_rows_per_class=12_000),           # systematic subsample per class, time order kept
+    # SDN-MV-Entropy (Rahman & Khan, Mendeley Data 2026, doi:10.17632/fkz6yc635m.2): Mininet/Ryu,
+    # CICFlowMeter flows; two independent capture sessions (train / unseen test, different attack
+    # rates). Each session = 4 captures (one attack type each, benign traffic interleaved).
+    "SDNMV": dict(
+        path="/kaggle/input/**/train_clean_csv/*.csv", test_path="/kaggle/input/**/test_clean_csv/*.csv",
+        kind="csv", target="Label",
+        drop_cols=["Flow ID", "Src IP", "Src Port", "Dst IP", "Dst Port", "Protocol_Name", "Binary_Label"],
+        entity_cols=[], time_col="Timestamp", time_format="%d/%m/%Y %I:%M:%S %p", no_counters=True,
+        display="SDN-MV"),
 }
 
 # Readable class names for figures/tables. Fill in the codes of VANET and SCADA
@@ -83,6 +96,8 @@ DATASETS = {
 CLASS_NAMES = {
     "MobileSDNnet": {"normal": "Normal", "tcp_flood": "TCP", "udp_flood": "UDP", "icmp_flood": "ICMP"},
     "SDN_SCADAnet": {"1": "Normal", "2": "TCP", "3": "UDP", "4": "ICMP"},
+    "SDNMV": {"BENIGN": "Normal", "DDoS-SYN": "SYN", "DDoS-UDP": "UDP", "DDoS-ICMP": "ICMP",
+              "DDoS-SYN-LowRate": "SYN-LowRate"},
 }
 
 # Cross-domain (Table 6): MobileSDNnet and SDN_SCADAnet were collected with sFlow-RT on OVS
@@ -104,7 +119,12 @@ COUNTER_MODE = "diff"          # cumulative counters -> per-step increments
 PURGE_GAP = 0.02
 TRAIN, VAL, TEST = 0.65, 0.15, 0.20
 N_FOLDS = 5
-EFFICIENCY_REF = "InSDN"      # dataset whose feature count is used for params/latency in Table 5
+EFFICIENCY_REF = "InSDN"
+# Data budget of the classical models. "train": fitted on the training partition only, i.e. on exactly
+# the data the networks are trained on (the validation partition is used by the networks for early
+# stopping only). "train+val": the setting of the first submission (training + validation partition).
+CLASSICAL_FIT = "train"
+CLASSICAL_NAMES = ["LogReg", "RandomForest", "XGBoost", "LightGBM", "CatBoost"]      # dataset whose feature count is used for params/latency in Table 5
 
 # Input transform for the NEURAL models. "quantile" (QuantileTransformer -> normal, fitted on the
 # training rows only) is the standard preprocessing of the FT-Transformer / TabM papers and makes
@@ -152,11 +172,11 @@ def resolve(path):
     return hits
 
 
-def load_dataset(cfg, counter_mode=None, keep_ids=False, label_as_feature=False):
+def load_dataset(cfg, counter_mode=None, keep_ids=False, label_as_feature=False, session="train"):
     """Returns X (DataFrame), y_raw (str array), info. Row order = time order.
     keep_ids / label_as_feature reproduce the OLD pipeline (only for the pitfall analysis)."""
     counter_mode = counter_mode or COUNTER_MODE
-    files = resolve(cfg["path"])
+    files = resolve(cfg["test_path"] if session == "test" else cfg["path"])
     if cfg["kind"] == "mat":
         arr = loadmat(files[0])[cfg["mat_key"]]
         df = pd.DataFrame(arr[:, :-1], columns=[f"f{i}" for i in range(arr.shape[1] - 1)])
@@ -169,7 +189,9 @@ def load_dataset(cfg, counter_mode=None, keep_ids=False, label_as_feature=False)
         df.columns = [str(c).strip() for c in df.columns]
         df = df.rename(columns={cfg["target"]: "__y"})
     if cfg.get("time_col"):
-        t = pd.to_datetime(df[cfg["time_col"]], errors="coerce", dayfirst=cfg.get("time_dayfirst", False))
+        t = (pd.to_datetime(df[cfg["time_col"]], errors="coerce", format=cfg["time_format"])
+             if cfg.get("time_format") else
+             pd.to_datetime(df[cfg["time_col"]], errors="coerce", dayfirst=cfg.get("time_dayfirst", False)))
         df = df.assign(__t=t).sort_values("__t", kind="stable").drop(columns="__t").reset_index(drop=True)
     df["__y"] = df["__y"].astype(str).str.strip()
     if cfg.get("keep_classes"):
@@ -203,7 +225,7 @@ def load_dataset(cfg, counter_mode=None, keep_ids=False, label_as_feature=False)
         X["__label_column__"] = pd.to_numeric(df["__y"], errors="coerce")
     X = X.loc[:, X.nunique() > 1]
 
-    counters = [] if keep_ids else find_counters(X, entity)
+    counters = [] if (keep_ids or cfg.get("no_counters")) else find_counters(X, entity)
     if counters and counter_mode == "drop":
         X = X.drop(columns=counters)
     elif counters and counter_mode == "diff":
@@ -225,19 +247,45 @@ def find_counters(X, entity, thr=0.98):
     return out
 
 
-def blocked_cv_split(y, fold):
+def blocked_cv_split(y, fold, purge=None):
+    purge = PURGE_GAP if purge is None else purge
     tr, va, te = [], [], []
     for c in np.unique(y):
-        idx = np.where(y == c)[0]; n = len(idx); g = max(1, int(PURGE_GAP * n))
+        idx = np.where(y == c)[0]; n = len(idx); g = int(purge * n) if purge > 0 else 0
         e = np.linspace(0, n, N_FOLDS + 1).astype(int)
         role = np.zeros(n, int)
         role[e[fold]:e[fold + 1]] = 2
         v = (fold + 1) % N_FOLDS
         role[e[v]:e[v + 1]] = 1
-        near = np.convolve((role > 0).astype(int), np.ones(2 * g + 1, int), "same") > 0
-        role[(role == 0) & near] = -1
+        if g > 0:
+            near = np.convolve((role > 0).astype(int), np.ones(2 * g + 1, int), "same") > 0
+            role[(role == 0) & near] = -1
         tr.append(idx[role == 0]); va.append(idx[role == 1]); te.append(idx[role == 2])
     return [np.sort(np.concatenate(a)) for a in (tr, va, te)]
+
+
+def expanding_split(y, k, purge=None):
+    """Expanding window within each class: train = blocks 0..k-2, val = block k-1, test = block k
+    (k = 2..N_FOLDS-1); purge gaps before val and test. Never trains on data after the test block."""
+    purge = PURGE_GAP if purge is None else purge
+    tr, va, te = [], [], []
+    for c in np.unique(y):
+        idx = np.where(y == c)[0]; n = len(idx); g = int(purge * n)
+        e = np.linspace(0, n, N_FOLDS + 1).astype(int)
+        tr.append(idx[:max(1, e[k - 1] - g)]); va.append(idx[e[k - 1]:max(e[k - 1] + 1, e[k] - g)])
+        te.append(idx[e[k]:e[k + 1]])
+    return [np.sort(np.concatenate(a)) for a in (tr, va, te)]
+
+
+def session_split(y_train):
+    """Cross-session protocol: the whole training session is used (first 85% of each class for
+    training, last 15% for validation); the independent test session is evaluated separately."""
+    tr, va = [], []
+    for c in np.unique(y_train):
+        idx = np.where(y_train == c)[0]; n = len(idx); a = int(0.85 * n)
+        g = int(PURGE_GAP * n)
+        tr.append(idx[:a]); va.append(idx[a + g:])
+    return [np.sort(np.concatenate(a)) for a in (tr, va)]
 
 
 def temporal_split(y):
@@ -430,6 +478,54 @@ class WinTransformer(nn.Module):
         return self.out(self.enc(h)[:, 0])
 
 
+class WinGRU(nn.Module):
+    """Lightweight temporal baseline: one-layer GRU (hidden 128) over the same T=16 record windows
+    as WinTransformer; last hidden state -> LayerNorm -> linear classifier."""
+    def __init__(self, n_features, n_classes, hidden=128, dropout=0.2):
+        super().__init__()
+        self.gru = nn.GRU(n_features, hidden, batch_first=True)
+        self.out = nn.Sequential(nn.LayerNorm(hidden), nn.Dropout(dropout), nn.Linear(hidden, n_classes))
+
+    def forward(self, x):                                   # x: (B, T, F)
+        return self.out(self.gru(x)[0][:, -1])
+
+
+class SCARFMLP(nn.Module):
+    """Self-supervised baseline (SCARF, Bahri et al., 2022): an MLP encoder is first pre-trained with
+    a contrastive loss between each training row and a corrupted copy (60% of the features replaced by
+    values drawn from their empirical marginals, training rows only, no labels), then fine-tuned."""
+    def __init__(self, n_features, n_classes, d=256, dropout=0.1):
+        super().__init__()
+        self.enc = nn.Sequential(nn.Linear(n_features, d), nn.ReLU(), nn.Linear(d, d), nn.ReLU(),
+                                 nn.Linear(d, d), nn.ReLU(), nn.Linear(d, d))
+        self.proj = nn.Sequential(nn.ReLU(), nn.Linear(d, d), nn.ReLU(), nn.Linear(d, d))
+        self.head = nn.Sequential(nn.ReLU(), nn.Dropout(dropout), nn.Linear(d, n_classes))
+
+    def forward(self, x):
+        return self.head(self.enc(x))
+
+    def pretrain(self, X, epochs=20, corruption=0.6, tau=1.0, lr=1e-3):
+        self.to(DEVICE).train()
+        opt = torch.optim.Adam(list(self.enc.parameters()) + list(self.proj.parameters()), lr=lr)
+        Xt = torch.from_numpy(X)
+        for _ in range(epochs):
+            perm = torch.randperm(len(Xt))
+            for i in range(0, len(Xt), BATCH):
+                b = perm[i:i + BATCH]
+                if len(b) < 2:
+                    continue
+                x = Xt[b].to(DEVICE)
+                rows = torch.randint(0, len(Xt), (len(b), X.shape[1]))
+                donor = Xt[rows, torch.arange(X.shape[1])].to(DEVICE)      # draws from each marginal
+                m = torch.rand_like(x) < corruption
+                xc = torch.where(m, donor, x)
+                z1 = F.normalize(self.proj(self.enc(x)), dim=1); z2 = F.normalize(self.proj(self.enc(xc)), dim=1)
+                logits = z1 @ z2.t() / tau
+                loss = F.cross_entropy(logits, torch.arange(len(b), device=DEVICE))
+                opt.zero_grad(); loss.backward(); opt.step()
+        return self
+
+
 # name: (constructor, kwargs, lr, weight_decay, family, input)   input: "row" | "window"
 NN_MODELS = {
     "sTAB-Net":       (STABNet, {}, 1e-3, 1e-4, "attention", "row"),
@@ -438,6 +534,8 @@ NN_MODELS = {
     "ResMLP":         (ResMLP, {}, 1e-3, 1e-4, "mlp", "row"),
     "DeepMLP":        (DeepMLP, {}, 1e-3, 1e-4, "mlp", "row"),
     "WinTransformer": (WinTransformer, {}, 1e-4, 1e-5, "attention", "window"),
+    "WinGRU":         (WinGRU, {}, 1e-3, 1e-4, "recurrent", "window"),
+    "SCARF-MLP":      (SCARFMLP, {}, 1e-3, 1e-5, "self-supervised", "row"),
 }
 ABLATIONS = {
     "sTAB-Net / 4 heads":          dict(n_heads=4),
@@ -582,20 +680,21 @@ class Store:
         self.profile = profile
         self.raw = os.path.join(out, "raw"); os.makedirs(self.raw, exist_ok=True)
         self.path = os.path.join(self.raw, "raw_runs.csv")
-        key = ["profile", "data_version", "experiment", "dataset", "protocol", "fold", "seed", "model"]
+        key = ["profile", "data_version", "experiment", "dataset", "protocol", "fold", "seed", "model", "fit"]
         frames = [pd.read_csv(f) for f in glob.glob("/kaggle/input/**/raw/raw_runs.csv", recursive=True)]
         if frames:
             print(f"merged earlier results: {sum(len(f) for f in frames)} rows from /kaggle/input")
         for f in frames:
             if "data_version" not in f:
                 f["data_version"] = "v1"
-        frames = [f for f in frames if set(key) <= set(f.columns)]    # ignore files of other scripts
         if os.path.exists(self.path):
             loc = pd.read_csv(self.path)
             if "data_version" not in loc:
                 loc["data_version"] = "v1"
             if "profile" in loc:
                 frames.append(loc)
+        frames = [self._norm(f) for f in frames if "profile" in f]
+        frames = [f for f in frames if set(key) <= set(f.columns)]    # ignore files of other scripts
         frames = [f[f.profile == profile] for f in frames]          # never mix quick and full
         self.df = pd.concat(frames, ignore_index=True).drop_duplicates(key, keep="last") \
             if frames else pd.DataFrame()
@@ -606,6 +705,22 @@ class Store:
             if not os.path.exists(dst):
                 with open(f, "rb") as a, open(dst, "wb") as b:
                     b.write(a.read())
+
+    @staticmethod
+    def _norm(f):
+        """rows written before the 'fit' column existed: classical models used train+val, except the
+        'budget' experiment (train only), which becomes the main experiment with fit='train'."""
+        f = f.copy()
+        f["fit"] = (f["fit"] if "fit" in f else pd.Series(np.nan, index=f.index)).astype(object)
+        clf = f.model.isin(CLASSICAL_NAMES)
+        if "fit_data" in f:
+            f.loc[f.fit.isna() & clf, "fit"] = f.loc[f.fit.isna() & clf, "fit_data"].astype(object)
+        bud = f.experiment == "budget"
+        f.loc[bud & f.fit.isna(), "fit"] = "train"
+        f.loc[bud, "experiment"] = "main"
+        f.loc[f.fit.isna() & clf, "fit"] = "train+val"
+        f.loc[f.fit.isna(), "fit"] = "train"
+        return f
 
     def done(self, **k):
         if self.df.empty:
@@ -633,13 +748,22 @@ def run_dataset(name, prof, store, experiment="main"):
         X, y_raw, dst = deduplicate(X, y_raw)
         json.dump(dst, open(os.path.join(store.raw, f"{art(name)}_dedup_meta.json"), "w"), indent=1)
         print(f"    dedup: {dst}")
+    n_session = len(y_raw)
+    if cfg.get("test_path") and experiment in ("main", "budget"):
+        # independent test session, aligned to the training-session feature space
+        Xt_, yt_raw, _ = load_dataset(cfg, session="test")
+        X = pd.concat([X, Xt_.reindex(columns=X.columns)], ignore_index=True)
+        y_raw = np.concatenate([y_raw, yt_raw])
     le = LabelEncoder().fit(y_raw); y = le.transform(y_raw); C = len(le.classes_)
     if experiment == "main":
-        json.dump(dict(n=len(y), n_features=X.shape[1], classes=list(le.classes_),
-                       class_counts=np.bincount(y).tolist(), dropped=info["dropped"],
+        json.dump(dict(n=n_session, n_features=X.shape[1], classes=list(le.classes_),
+                       class_counts=np.bincount(y[:n_session], minlength=C).tolist(),
+                       n_test_session=len(y) - n_session,
+                       test_session_counts=np.bincount(y[n_session:], minlength=C).tolist(), dropped=info["dropped"],
                        counters=info["counters"], features=list(X.columns)),
                   open(os.path.join(store.raw, f"{art(name)}_meta.json"), "w"), indent=1)
-    print(f"\n=== [{experiment}] {name}: n={len(y)} features={X.shape[1]} classes={C} "
+    ys = y[:n_session]                              # within-session protocols use the training session
+    print(f"\n=== [{experiment}] {name}: n={n_session} (+{len(y) - n_session} test session) features={X.shape[1]} classes={C} "
           f"| dropped={len(info['dropped'])} counters={len(info['counters'])}")
 
     folds = prof["folds"] or list(range(N_FOLDS))
@@ -648,6 +772,11 @@ def run_dataset(name, prof, store, experiment="main"):
         plan += [("random", 0, s, ["sTAB-Net"], ["RandomForest"]) for s in range(prof["rep"])]
     elif experiment == "dedup":   # robustness: blocked CV on de-duplicated data, one seed, no ablations
         plan += [("blocked_cv", f, 0, list(NN_MODELS), None) for f in folds]
+    elif experiment == "budget":  # equal data budget: classical models fitted on the training partition only
+        no_rm = [m for m in classical_models(0) if m != "RealMLP"]
+        plan += [("blocked_cv", f, s, [], no_rm) for s in range(prof["bcv_repeats"]) for f in folds]
+        if n_session < len(y):
+            plan += [("cross_session", 0, s, [], no_rm) for s in range(prof["rep"])]
     else:
         for s in range(prof["bcv_repeats"]):
             for f in folds:
@@ -656,17 +785,22 @@ def run_dataset(name, prof, store, experiment="main"):
         for s in range(prof["rep"]):
             plan.append(("temporal", 0, s, list(NN_MODELS), None))
             plan.append(("random", 0, s, list(NN_MODELS), None))
+            if n_session < len(y):
+                plan.append(("cross_session", 0, s, list(NN_MODELS), None))
 
     for protocol, fold, seed, nn_names, clf_names in plan:
-        tr, va, te = (blocked_cv_split(y, fold) if protocol == "blocked_cv" else
-                      temporal_split(y) if protocol == "temporal" else random_split(y, seed))
+        if protocol == "cross_session":
+            tr, va = session_split(ys); te = np.arange(n_session, len(y))
+        else:
+            tr, va, te = (blocked_cv_split(ys, fold) if protocol == "blocked_cv" else
+                          temporal_split(ys) if protocol == "temporal" else random_split(ys, seed))
         Xs = scale(X, tr)
         Xn = nn_inputs(X, tr, Xs)
-        base = dict(data_version=ver(name), experiment=experiment, dataset=name, protocol=protocol, fold=fold, seed=seed,
+        base = dict(fit="train", data_version=ver(name), experiment=experiment, dataset=name, protocol=protocol, fold=fold, seed=seed,
                     n_train=len(tr), n_val=len(va), n_test=len(te), n_classes=C, n_features=X.shape[1])
         win = None
         for mname in nn_names:
-            if store.done(data_version=ver(name), experiment=experiment, dataset=name, protocol=protocol, fold=fold, seed=seed, model=mname):
+            if store.done(fit="train", data_version=ver(name), experiment=experiment, dataset=name, protocol=protocol, fold=fold, seed=seed, model=mname):
                 continue
             if mname in ABLATIONS:
                 ctor, kw, lr, wd, fam, inp = STABNet, ABLATIONS[mname], 1e-3, 1e-4, "ablation", "row"
@@ -679,10 +813,17 @@ def run_dataset(name, prof, store, experiment="main"):
                 Xtr, Xva, Xte = Xn[tr], Xn[va], Xn[te]
             set_seed(seed * 100 + fold)
             model = ctor(Xtr.shape[-1], C, **kw)
+            t_pre = time.perf_counter()
+            if hasattr(model, "pretrain"):                          # self-supervised, training rows only
+                model.pretrain(Xtr, epochs=min(20, prof["epochs"]))
+            t_pre = time.perf_counter() - t_pre
             model, tinfo, hist = train_nn(model, Xtr, y[tr], Xva, y[va], lr, wd, prof["epochs"], prof["patience"])
+            tinfo["train_time_s"] += t_pre
             proba = predict_proba(model, Xte)                       # single test evaluation
             pred = proba.argmax(1)
-            row = {**base, "model": mname, "family": fam, **scores(y[te], pred), **tinfo}
+            row = {**base, "model": mname, "family": fam, **scores(y[te], pred), **tinfo,
+                   "val_macro_f1": f1_score(y[va], predict_proba(model, Xva).argmax(1), average="macro"),
+                   "best_epoch": int(np.argmin(hist["val"])) + 1}
             if protocol == "blocked_cv" and seed == 0 and fold == folds[0] and experiment == "main":
                 row.update(nn_efficiency(model, Xte))
             if mname == "sTAB-Net" and protocol == "blocked_cv" and seed == 0 and experiment == "main":
@@ -694,12 +835,15 @@ def run_dataset(name, prof, store, experiment="main"):
         for mname, clf in classical_models(seed).items():
             if clf_names is not None and mname not in clf_names:
                 continue
-            if store.done(data_version=ver(name), experiment=experiment, dataset=name, protocol=protocol, fold=fold, seed=seed, model=mname):
+            fitmode = "train" if (mname == "RealMLP" or CLASSICAL_FIT == "train") else "train+val"
+            if store.done(fit=fitmode, data_version=ver(name), experiment=experiment, dataset=name, protocol=protocol, fold=fold, seed=seed, model=mname):
                 continue
             t0 = time.perf_counter()
             try:
                 if mname == "RealMLP":
                     clf.fit(Xs[tr], y[tr], X_val=Xs[va], y_val=y[va])
+                elif fitmode == "train":                              # same data as the networks see
+                    clf.fit(Xs[tr], y[tr])
                 else:
                     clf.fit(Xs[np.r_[tr, va]], y[np.r_[tr, va]])
             except Exception as e:
@@ -707,7 +851,7 @@ def run_dataset(name, prof, store, experiment="main"):
             tt = time.perf_counter() - t0
             pred = np.asarray(clf.predict(Xs[te])).ravel().astype(int)
             row = {**base, "model": mname, "family": FAMILY.get(mname, "tree/linear"),
-                   **scores(y[te], pred), "train_time_s": tt}
+                   **scores(y[te], pred), "train_time_s": tt, "fit": fitmode}
             if protocol == "blocked_cv" and seed == 0 and fold == folds[0] and experiment == "main":
                 row.update(clf_efficiency(clf, Xs[te]))
             store.add(row)
@@ -749,18 +893,20 @@ def run_cross_domain(prof, store):
             key = dict(data_version=f"{ver(src)}{ver(tgt)}", experiment="cross", dataset=f"{src}->{tgt}",
                        protocol="cross", fold=0, seed=seed)
             for mname in ["sTAB-Net", "FT-Transformer"]:
-                if store.done(**key, model=mname):
+                if store.done(**key, model=mname, fit="train"):
                     continue
                 ctor, kw, lr, wd, fam, _ = NN_MODELS[mname]
                 set_seed(seed)
                 m, _, _ = train_nn(ctor(len(shared), len(le.classes_), **kw), Xsn[tr], ys[tr], Xsn[va], ys[va],
                                    lr, wd, prof["epochs"], prof["patience"])
-                store.add({**key, "model": mname, **scores(yt, predict_proba(m, Xtn).argmax(1))})
+                store.add({**key, "model": mname, "fit": "train", **scores(yt, predict_proba(m, Xtn).argmax(1))})
             for mname, clf in classical_models(seed).items():
-                if mname not in ("RandomForest", "XGBoost", "LightGBM") or store.done(**key, model=mname):
+                if mname not in ("RandomForest", "XGBoost", "LightGBM") or store.done(**key, model=mname, fit=CLASSICAL_FIT):
                     continue
-                clf.fit(Xsa[np.r_[tr, va]], ys[np.r_[tr, va]])
-                store.add({**key, "model": mname, **scores(yt, np.asarray(clf.predict(Xta)).ravel().astype(int))})
+                fit_ix = tr if CLASSICAL_FIT == "train" else np.r_[tr, va]
+                clf.fit(Xsa[fit_ix], ys[fit_ix])
+                store.add({**key, "model": mname, "fit": CLASSICAL_FIT,
+                           **scores(yt, np.asarray(clf.predict(Xta)).ravel().astype(int))})
 
 
 # =============================================================================================
@@ -863,7 +1009,7 @@ def build_tables(df, store, tdir):
         g = d0.groupby(["model", "dataset"])[metric].agg(["mean", "std"]).reset_index()
         tab, bold = pd.DataFrame({"Model": [m for m in core if m in set(g.model)]}), {}
         ranks = g.pivot(index="model", columns="dataset", values="mean").rank(ascending=False)
-        for ds in datasets:
+        for ds in [d for d in datasets if d in set(d0.dataset)]:
             gd = g[g.dataset == ds].set_index("model")
             col = disp(ds)
             vals = []
@@ -893,6 +1039,9 @@ def build_tables(df, store, tdir):
         perf_table("blocked_cv", "macro_f1", "tableS6_dedup",
                    "Macro-F1 (mean ± std over five folds) under blocked CV after removing exact duplicates "
                    "and feature vectors with conflicting labels.", "tab:dedup", False, src=dd)
+    perf_table("cross_session", "macro_f1", "table_cross_session",
+               "Macro-F1 (mean ± std over three seeds) when training on the first capture session and testing "
+               "on the independent second session.", "tab:session", False)
     perf_table("temporal", "macro_f1", "tableS3_temporal",
                "Macro-F1 under the single forward temporal split (robustness check).", "tab:temporal", False)
 
@@ -1032,7 +1181,7 @@ def fig_confusion(store, fdir, plt):
     ncol = {1: 1, 2: 2, 3: 3}.get(len(dss), 2)
     nrow = int(np.ceil(len(dss) / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(3.6 * ncol, 3.5 * nrow), squeeze=False)
-    pref = ["Normal", "TCP", "UDP", "ICMP", "DoS", "DDoS", "Probe"]
+    pref = ["Normal", "TCP", "SYN", "SYN-LowRate", "UDP", "ICMP", "DoS", "DDoS", "Probe"]
     for k, ds in enumerate(dss):
         ax = axes[k // ncol][k % ncol]
         Y, P, cls = pooled_predictions(store, ds)
@@ -1209,12 +1358,26 @@ def report(store):
         df = df[cur]
     if df.empty:
         print("No results yet."); return
+    full = df.copy()
+    df = df[~df.model.isin(CLASSICAL_NAMES) | (df.fit == CLASSICAL_FIT)].copy()
+    if "cpu_latency_ms" in full:                             # latency does not depend on the data budget
+        k = ["experiment", "dataset", "protocol", "fold", "seed", "model"]
+        eff = full[full.cpu_latency_ms.notna()].drop_duplicates(k).set_index(k)
+        for c in ("cpu_latency_ms", "cpu_throughput_per_s"):
+            if c in eff:
+                miss = df[c].isna() & df.model.isin(CLASSICAL_NAMES)
+                df.loc[miss, c] = [eff[c].get(tuple(r), np.nan) for r in df.loc[miss, k].values]
     if EFFICIENCY_REF not in set(df.dataset):                 # fall back to first available dataset
         EFFICIENCY_REF = next(d for d in DATASETS if d in set(df.dataset))
-    df.to_csv(store.path, index=False)                       # keep the MERGED raw results in the zip
+    full.to_csv(store.path, index=False)                     # keep the MERGED raw results (both budgets) in the zip
     tdir, fdir = os.path.join(OUT_DIR, "tables"), os.path.join(OUT_DIR, "figures")
     os.makedirs(tdir, exist_ok=True); os.makedirs(fdir, exist_ok=True)
     build_tables(df, store, tdir)
+    cmp_ = full[(full.experiment == "main") & full.model.isin(CLASSICAL_NAMES)]
+    if cmp_.fit.nunique() > 1:                               # data-budget comparison (supplementary)
+        t = cmp_.groupby(["protocol", "dataset", "model", "fit"]).macro_f1.mean().unstack("fit").reset_index()
+        t["dataset"] = t.dataset.map(disp)
+        t.round(3).to_csv(os.path.join(tdir, "tableS_data_budget.csv"), index=False)
     plt = mpl_setup()
     for f in (lambda: fig_pitfalls(df, fdir, plt), lambda: fig_confusion(store, fdir, plt),
               lambda: fig_efficiency(df, fdir, plt), lambda: fig_roc(store, fdir, plt),
@@ -1237,6 +1400,7 @@ def report(store):
 
 # =============================================================================================
 def main():
+    global CLASSICAL_FIT
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="full", choices=list(PROFILES))
     ap.add_argument("--datasets", nargs="*", default=list(DATASETS))
@@ -1244,7 +1408,10 @@ def main():
     ap.add_argument("--skip-pitfalls", action="store_true")
     ap.add_argument("--skip-cross", action="store_true")
     ap.add_argument("--skip-dedup", action="store_true")
+    ap.add_argument("--skip-budget", action="store_true", default=True)
+    ap.add_argument("--classical-fit", default=CLASSICAL_FIT, choices=["train", "train+val"])
     a = ap.parse_args()
+    CLASSICAL_FIT = a.classical_fit
     prof = PROFILES[a.profile]
     print(f"device={DEVICE} profile={a.profile} nn_preproc={NN_PREPROC} datasets={a.datasets}")
     store = Store(OUT_DIR, f"{a.profile}-{NN_PREPROC}")
@@ -1255,6 +1422,8 @@ def main():
                 run_dataset(name, prof, store, "pitfall")
             if not a.skip_dedup:
                 run_dataset(name, prof, store, "dedup")
+            if not a.skip_budget:
+                run_dataset(name, prof, store, "budget")
         if not a.skip_cross:
             run_cross_domain(prof, store)
     report(store)
