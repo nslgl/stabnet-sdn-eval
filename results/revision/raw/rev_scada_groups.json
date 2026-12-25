@@ -1,0 +1,81 @@
+{
+ "host_columns": [
+  "Avaialble_Byteswin_mem",
+  "Bytes_Received_persecwin_net",
+  "Bytes_Sent_persecwin_net",
+  "Cache_Faults_persecwin_mem",
+  "Context_Switches_persecwin_system",
+  "Current_Disk_Queue_Lengthwin_disk",
+  "currentmodbus",
+  "Demand_Zero_Faults_persecwin_mem",
+  "packets_received_persecwin",
+  "packets_sent_persecwin",
+  "page_faults_persecwin",
+  "pages_persecwin_mem",
+  "percent_Disk_Read_Timewin_diskreversevm",
+  "percent_disk_timewin_disk",
+  "percent_disk_write_timewin_disk",
+  "percent_idle_timewin_cpu",
+  "percent_idle_timewin_disk",
+  "percent_interrupt_timewin_cpu",
+  "percent_privileged_timewin_cpu",
+  "percent_processor_timewin_cpu",
+  "percent_user_timewin_cpu",
+  "pool_nonpaged_byteswin_mem",
+  "pool_paged_byteswin_mem",
+  "processor_queue_lengthwin_system",
+  "System_Calls_persecwin_system",
+  "Transition_Faults_persecwin_memreversevmMemory",
+  "usage_idle_cpu_total"
+ ],
+ "n_groups": 1895,
+ "size_median": 1.0,
+ "size_counts": {
+  "1": 1888,
+  "464": 1,
+  "470": 1,
+  "488": 1,
+  "494": 1,
+  "520": 1,
+  "532": 1,
+  "796": 1
+ },
+ "fallback": "index // 6",
+ "record_level_overlap": [
+  {
+   "fold": 0,
+   "train_test": 0,
+   "train_val": 0,
+   "val_test": 4,
+   "test_groups": 190
+  },
+  {
+   "fold": 1,
+   "train_test": 0,
+   "train_val": 0,
+   "val_test": 4,
+   "test_groups": 193
+  },
+  {
+   "fold": 2,
+   "train_test": 0,
+   "train_val": 0,
+   "val_test": 4,
+   "test_groups": 192
+  },
+  {
+   "fold": 3,
+   "train_test": 0,
+   "train_val": 0,
+   "val_test": 4,
+   "test_groups": 193
+  },
+  {
+   "fold": 4,
+   "train_test": 0,
+   "train_val": 0,
+   "val_test": 0,
+   "test_groups": 190
+  }
+ ]
+}

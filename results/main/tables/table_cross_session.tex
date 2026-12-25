@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Macro-F1 (mean ± std over three seeds) when training on the first capture session and testing on the independent second session.}
+\label{tab:session}
+\small
+\begin{tabular}{lcc}
+\toprule
+Model & SDN-MV & Avg. rank \\
+\midrule
+sTAB-Net & 0.872 $\pm$ 0.002 & 5.00 \\
+FT-Transformer & 0.872 $\pm$ 0.001 & 3.00 \\
+TabM & 0.871 $\pm$ 0.001 & 7.00 \\
+ResMLP & 0.869 $\pm$ 0.001 & 9.00 \\
+DeepMLP & 0.868 $\pm$ 0.000 & 10.00 \\
+WinTransformer & 0.856 $\pm$ 0.003 & 14.00 \\
+WinGRU & 0.859 $\pm$ 0.001 & 13.00 \\
+SCARF-MLP & 0.872 $\pm$ 0.003 & 4.00 \\
+RealMLP & 0.874 $\pm$ 0.002 & 2.00 \\
+LogReg & 0.866 $\pm$ 0.000 & 12.00 \\
+RandomForest & 0.868 $\pm$ 0.001 & 11.00 \\
+XGBoost & \textbf{0.876 $\pm$ 0.000} & 1.00 \\
+LightGBM & 0.872 $\pm$ 0.000 & 6.00 \\
+CatBoost & 0.871 $\pm$ 0.001 & 8.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

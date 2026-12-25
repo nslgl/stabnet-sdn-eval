@@ -1,0 +1,29 @@
+{
+ "shared_features": [
+  "app_mem_used",
+  "app_systemtime",
+  "app_usertime",
+  "ifinoctets",
+  "ifinpkts",
+  "ifinucastpkts",
+  "ifinutilization",
+  "ifoutoctets",
+  "ifoutpkts",
+  "ifoutucastpkts",
+  "ifoututilization",
+  "ovs_dp_flows",
+  "ovs_dp_hitrate",
+  "ovs_dp_hits",
+  "ovs_dp_maskhitsperpacket",
+  "ovs_dp_masks",
+  "ovs_dp_misses",
+  "ovs_dp_missrate",
+  "ovs_mask_hits"
+ ],
+ "classes": [
+  "icmp",
+  "normal",
+  "tcp",
+  "udp"
+ ]
+}

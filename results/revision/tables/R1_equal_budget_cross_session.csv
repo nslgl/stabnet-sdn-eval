@@ -1,0 +1,15 @@
+model,SDN-MV (train),SDN-MV (train+val),rank_equal_budget,rank_train+val
+XGBoost,0.876,0.875,1.0,1.0
+RealMLP,0.874,0.874,2.0,2.0
+FT-Transformer,0.872,0.872,3.0,4.0
+SCARF-MLP,0.872,0.872,4.0,5.0
+sTAB-Net,0.872,0.872,5.0,6.0
+LightGBM,0.872,0.872,6.0,7.0
+TabM,0.871,0.871,7.0,8.0
+CatBoost,0.871,0.874,8.0,3.0
+ResMLP,0.869,0.869,9.0,11.0
+DeepMLP,0.868,0.868,10.0,12.0
+RandomForest,0.868,0.869,11.0,10.0
+LogReg,0.866,0.87,12.0,9.0
+WinGRU,0.859,0.859,13.0,13.0
+WinTransformer,0.856,0.856,14.0,14.0

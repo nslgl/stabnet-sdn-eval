@@ -1,0 +1,21 @@
+dataset_disp,model,cross_same_partition,within_blocked,within_temporal
+SD-SCADA,FT-Transformer,,0.283 ± 0.104,0.276 ± 0.139
+SD-SCADA,LightGBM,,0.418 ± 0.145,0.243 ± 0.000
+SD-SCADA,RandomForest,,0.408 ± 0.149,0.218 ± 0.009
+SD-SCADA,XGBoost,,0.413 ± 0.168,0.225 ± 0.001
+SD-SCADA,sTAB-Net,,0.319 ± 0.064,0.261 ± 0.053
+SD-SCADA → SD-VANET,FT-Transformer,0.085 ± 0.001,,
+SD-SCADA → SD-VANET,LightGBM,0.000 ± 0.000,,
+SD-SCADA → SD-VANET,RandomForest,0.082 ± 0.000,,
+SD-SCADA → SD-VANET,XGBoost,0.087 ± 0.000,,
+SD-SCADA → SD-VANET,sTAB-Net,0.058 ± 0.048,,
+SD-VANET,FT-Transformer,,0.874 ± 0.151,0.765 ± 0.000
+SD-VANET,LightGBM,,0.858 ± 0.149,0.765 ± 0.000
+SD-VANET,RandomForest,,0.870 ± 0.149,0.757 ± 0.004
+SD-VANET,XGBoost,,0.853 ± 0.156,0.765 ± 0.000
+SD-VANET,sTAB-Net,,0.867 ± 0.152,0.757 ± 0.014
+SD-VANET → SD-SCADA,FT-Transformer,0.061 ± 0.058,,
+SD-VANET → SD-SCADA,LightGBM,0.087 ± 0.000,,
+SD-VANET → SD-SCADA,RandomForest,0.066 ± 0.012,,
+SD-VANET → SD-SCADA,XGBoost,0.087 ± 0.000,,
+SD-VANET → SD-SCADA,sTAB-Net,0.087 ± 0.000,,

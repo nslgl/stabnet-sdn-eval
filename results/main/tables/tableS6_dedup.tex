@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Macro-F1 (mean ± std over five folds) under blocked CV after removing exact duplicates and feature vectors with conflicting labels.}
+\label{tab:dedup}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Model & SD-VANET & SD-SCADA & InSDN & SDN-MV & Avg. rank \\
+\midrule
+sTAB-Net & 0.936 $\pm$ 0.063 & 0.529 $\pm$ 0.165 & 0.926 $\pm$ 0.096 & 0.914 $\pm$ 0.017 & 2.75 \\
+FT-Transformer & 0.917 $\pm$ 0.088 & \textbf{0.554 $\pm$ 0.167} & 0.922 $\pm$ 0.073 & \textbf{0.919 $\pm$ 0.014} & 2.75 \\
+TabM & 0.910 $\pm$ 0.093 & 0.399 $\pm$ 0.201 & 0.849 $\pm$ 0.180 & 0.907 $\pm$ 0.015 & 10.25 \\
+ResMLP & 0.904 $\pm$ 0.116 & 0.453 $\pm$ 0.196 & 0.872 $\pm$ 0.180 & 0.905 $\pm$ 0.025 & 9.50 \\
+DeepMLP & 0.940 $\pm$ 0.080 & 0.427 $\pm$ 0.078 & 0.844 $\pm$ 0.181 & 0.891 $\pm$ 0.037 & 9.00 \\
+WinTransformer & 0.923 $\pm$ 0.063 & 0.449 $\pm$ 0.173 & 0.882 $\pm$ 0.149 & 0.810 $\pm$ 0.061 & 9.00 \\
+WinGRU & 0.899 $\pm$ 0.116 & 0.477 $\pm$ 0.120 & 0.904 $\pm$ 0.080 & 0.881 $\pm$ 0.048 & 9.25 \\
+SCARF-MLP & 0.863 $\pm$ 0.103 & 0.317 $\pm$ 0.145 & 0.841 $\pm$ 0.163 & 0.913 $\pm$ 0.016 & 10.75 \\
+RealMLP & 0.911 $\pm$ 0.086 & 0.518 $\pm$ 0.110 & \textbf{0.934 $\pm$ 0.071} & 0.919 $\pm$ 0.010 & 3.75 \\
+LogReg & 0.914 $\pm$ 0.068 & 0.466 $\pm$ 0.120 & 0.840 $\pm$ 0.114 & 0.892 $\pm$ 0.050 & 9.75 \\
+RandomForest & 0.926 $\pm$ 0.072 & 0.537 $\pm$ 0.051 & 0.829 $\pm$ 0.160 & 0.911 $\pm$ 0.019 & 6.25 \\
+XGBoost & \textbf{0.945 $\pm$ 0.033} & 0.499 $\pm$ 0.120 & 0.869 $\pm$ 0.168 & 0.909 $\pm$ 0.016 & 5.50 \\
+LightGBM & 0.898 $\pm$ 0.096 & 0.514 $\pm$ 0.109 & 0.840 $\pm$ 0.196 & 0.909 $\pm$ 0.014 & 9.50 \\
+CatBoost & 0.910 $\pm$ 0.095 & 0.508 $\pm$ 0.125 & 0.889 $\pm$ 0.137 & 0.908 $\pm$ 0.018 & 7.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

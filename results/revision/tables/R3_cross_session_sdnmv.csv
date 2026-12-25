@@ -1,0 +1,15 @@
+model,mean,std
+CatBoost,0.871,0.001
+DeepMLP,0.868,0.0
+FT-Transformer,0.872,0.001
+LightGBM,0.872,0.0
+LogReg,0.866,0.0
+RandomForest,0.868,0.001
+RealMLP,0.874,0.002
+ResMLP,0.869,0.001
+SCARF-MLP,0.872,0.003
+TabM,0.871,0.001
+WinGRU,0.859,0.001
+WinTransformer,0.856,0.003
+XGBoost,0.876,0.0
+sTAB-Net,0.872,0.002

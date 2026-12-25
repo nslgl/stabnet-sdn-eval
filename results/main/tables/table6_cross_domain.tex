@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Cross-domain macro-F1 on the shared sFlow feature space (trained on source only).}
+\label{tab:cross}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Source → Target & FT-Transformer & LightGBM & RandomForest & XGBoost & sTAB-Net \\
+\midrule
+SD-VANET → SD-SCADA & 0.165 $\pm$ 0.063 & 0.141 $\pm$ 0.000 & 0.170 $\pm$ 0.010 & 0.141 $\pm$ 0.000 & 0.150 $\pm$ 0.018 \\
+SD-SCADA → SD-VANET & 0.090 $\pm$ 0.003 & 0.056 $\pm$ 0.000 & 0.102 $\pm$ 0.001 & 0.095 $\pm$ 0.000 & 0.100 $\pm$ 0.004 \\
+\bottomrule
+\end{tabular}
+\end{table}

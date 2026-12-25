@@ -1,0 +1,324 @@
+{
+ "reference": "InSDN",
+ "n_features": 65,
+ "models": {
+  "sTAB-Net": {
+   "params": 440580,
+   "size_MB": 1.700301170349121,
+   "cpu_latency_ms": 2.9611415002364083,
+   "cpu_throughput_per_s": 359.72986048195156,
+   "gpu_latency_ms": 2.1408950005934457,
+   "gpu_throughput_per_s": 17471.754164594484,
+   "gpu_peak_mem_MB": 1063.1982421875
+  },
+  "FT-Transformer": {
+   "params": 917380,
+   "size_MB": 3.5119400024414062,
+   "cpu_latency_ms": 2.9127520001566154,
+   "cpu_throughput_per_s": 242.7835651468679,
+   "gpu_latency_ms": 1.3954814994576736,
+   "gpu_throughput_per_s": 11812.917794141704,
+   "gpu_peak_mem_MB": 1939.021484375
+  },
+  "TabM": {
+   "params": 709408,
+   "size_MB": 2.7112302780151367,
+   "cpu_latency_ms": 0.8524159993612557,
+   "cpu_throughput_per_s": 933.1446178351227,
+   "gpu_latency_ms": 0.44579450059245573,
+   "gpu_throughput_per_s": 76526.73975122381,
+   "gpu_peak_mem_MB": 792.22216796875
+  },
+  "ResMLP": {
+   "params": 1075204,
+   "size_MB": 4.1436614990234375,
+   "cpu_latency_ms": 1.3016339999012416,
+   "cpu_throughput_per_s": 42446.13071785253,
+   "gpu_latency_ms": 1.5177069999481319,
+   "gpu_throughput_per_s": 964018.2994119896,
+   "gpu_peak_mem_MB": 38.2646484375
+  },
+  "DeepMLP": {
+   "params": 200324,
+   "size_MB": 0.7778606414794922,
+   "cpu_latency_ms": 0.21909550014242996,
+   "cpu_throughput_per_s": 156378.56565463508,
+   "gpu_latency_ms": 0.4099930001757457,
+   "gpu_throughput_per_s": 3624233.523450908,
+   "gpu_peak_mem_MB": 38.91748046875
+  },
+  "WinTransformer": {
+   "params": 2131460,
+   "size_MB": 8.148859977722168,
+   "cpu_latency_ms": 2.70845199975156,
+   "cpu_throughput_per_s": 814.2001570705273,
+   "gpu_latency_ms": 1.4041284994164016,
+   "gpu_throughput_per_s": 23734.663979531113,
+   "gpu_peak_mem_MB": 588.88525390625
+  },
+  "WinGRU": {
+   "params": 75652,
+   "size_MB": 0.2915773391723633,
+   "cpu_latency_ms": 0.793164500464627,
+   "cpu_throughput_per_s": 23582.748768283476,
+   "gpu_latency_ms": 0.31850550021772506,
+   "gpu_throughput_per_s": 102752.12897864598,
+   "gpu_peak_mem_MB": 249.857421875
+  },
+  "SCARF-MLP": {
+   "params": 346884,
+   "size_MB": 1.3278741836547852,
+   "cpu_latency_ms": 0.14112450026004808,
+   "cpu_throughput_per_s": 201090.3258830448,
+   "gpu_latency_ms": 0.23846800013416214,
+   "gpu_throughput_per_s": 2923221.195200961,
+   "gpu_peak_mem_MB": 39.08935546875
+  },
+  "sTAB-Net (2 blocks)": {
+   "params": 241412,
+   "size_MB": 0.9329748153686523,
+   "cpu_latency_ms": 1.531008500023745,
+   "cpu_throughput_per_s": 707.4625063754203,
+   "gpu_latency_ms": 1.312925000092946,
+   "gpu_throughput_per_s": 33684.916912045686,
+   "gpu_peak_mem_MB": 1062.4384765625
+  },
+  "LogReg": {
+   "size_MB": 0.0027074813842773438,
+   "cpu_latency_ms": 0.1538699998491211,
+   "cpu_throughput_per_s": 288994.8286386384
+  },
+  "RandomForest": {
+   "size_MB": 5.719089508056641,
+   "cpu_latency_ms": 69.96440900002199,
+   "cpu_throughput_per_s": 10540.309979678712
+  },
+  "XGBoost": {
+   "size_MB": 2.0510177612304688,
+   "cpu_latency_ms": 0.6020350001563202,
+   "cpu_throughput_per_s": 47917.986869633954
+  },
+  "LightGBM": {
+   "size_MB": 3.1441659927368164,
+   "cpu_latency_ms": 1.3522924991775653,
+   "cpu_throughput_per_s": 17458.76492059259
+  },
+  "CatBoost": {
+   "size_MB": 1.5305490493774414,
+   "cpu_latency_ms": 0.7998349992703879,
+   "cpu_throughput_per_s": 157615.7902692104
+  }
+ },
+ "scaling": [
+  {
+   "model": "sTAB-Net",
+   "n_features": 16,
+   "params": 421764,
+   "cpu_latency_ms": 2.1951404996798374,
+   "cpu_throughput_per_s": 3818.967228901823
+  },
+  {
+   "model": "sTAB-Net (2 blocks)",
+   "n_features": 16,
+   "params": 222596,
+   "cpu_latency_ms": 1.2140645003455575,
+   "cpu_throughput_per_s": 7988.99067167731
+  },
+  {
+   "model": "FT-Transformer",
+   "n_features": 16,
+   "params": 898564,
+   "cpu_latency_ms": 1.685981999798969,
+   "cpu_throughput_per_s": 2319.4896166295816
+  },
+  {
+   "model": "TabM",
+   "n_features": 16,
+   "params": 682752,
+   "cpu_latency_ms": 0.862591999975848,
+   "cpu_throughput_per_s": 2725.184902698566
+  },
+  {
+   "model": "ResMLP",
+   "n_features": 16,
+   "params": 1062660,
+   "cpu_latency_ms": 1.2605265001184307,
+   "cpu_throughput_per_s": 27561.656828300438
+  },
+  {
+   "model": "sTAB-Net",
+   "n_features": 32,
+   "params": 427908,
+   "cpu_latency_ms": 2.2998825006652623,
+   "cpu_throughput_per_s": 2063.295523323171
+  },
+  {
+   "model": "sTAB-Net (2 blocks)",
+   "n_features": 32,
+   "params": 228740,
+   "cpu_latency_ms": 1.3880645001336234,
+   "cpu_throughput_per_s": 3716.952876928312
+  },
+  {
+   "model": "FT-Transformer",
+   "n_features": 32,
+   "params": 904708,
+   "cpu_latency_ms": 2.12273750003078,
+   "cpu_throughput_per_s": 979.4736977178652
+  },
+  {
+   "model": "TabM",
+   "n_features": 32,
+   "params": 691456,
+   "cpu_latency_ms": 0.8651719990666606,
+   "cpu_throughput_per_s": 2630.8633569539124
+  },
+  {
+   "model": "ResMLP",
+   "n_features": 32,
+   "params": 1066756,
+   "cpu_latency_ms": 1.2779544995282777,
+   "cpu_throughput_per_s": 29584.5064097604
+  },
+  {
+   "model": "sTAB-Net",
+   "n_features": 64,
+   "params": 440196,
+   "cpu_latency_ms": 2.8406760002326337,
+   "cpu_throughput_per_s": 881.6458255783458
+  },
+  {
+   "model": "sTAB-Net (2 blocks)",
+   "n_features": 64,
+   "params": 241028,
+   "cpu_latency_ms": 1.5550669995718636,
+   "cpu_throughput_per_s": 1753.448773459269
+  },
+  {
+   "model": "FT-Transformer",
+   "n_features": 64,
+   "params": 916996,
+   "cpu_latency_ms": 2.9988810001668753,
+   "cpu_throughput_per_s": 450.30565410852495
+  },
+  {
+   "model": "TabM",
+   "n_features": 64,
+   "params": 708864,
+   "cpu_latency_ms": 0.8539479995306465,
+   "cpu_throughput_per_s": 2654.131535204486
+  },
+  {
+   "model": "ResMLP",
+   "n_features": 64,
+   "params": 1074948,
+   "cpu_latency_ms": 1.2681434991463902,
+   "cpu_throughput_per_s": 29184.864455727256
+  },
+  {
+   "model": "sTAB-Net",
+   "n_features": 128,
+   "params": 464772,
+   "cpu_latency_ms": 3.9362219995382475,
+   "cpu_throughput_per_s": 277.25880020678517
+  },
+  {
+   "model": "sTAB-Net (2 blocks)",
+   "n_features": 128,
+   "params": 265604,
+   "cpu_latency_ms": 2.2032669994587195,
+   "cpu_throughput_per_s": 533.2126784132295
+  },
+  {
+   "model": "FT-Transformer",
+   "n_features": 128,
+   "params": 941572,
+   "cpu_latency_ms": 5.0761700003931765,
+   "cpu_throughput_per_s": 128.13988518711255
+  },
+  {
+   "model": "TabM",
+   "n_features": 128,
+   "params": 743680,
+   "cpu_latency_ms": 0.9236180003426853,
+   "cpu_throughput_per_s": 2185.285397847024
+  },
+  {
+   "model": "ResMLP",
+   "n_features": 128,
+   "params": 1091332,
+   "cpu_latency_ms": 1.3096875009068754,
+   "cpu_throughput_per_s": 25708.763492106427
+  },
+  {
+   "model": "sTAB-Net",
+   "n_features": 256,
+   "params": 513924,
+   "cpu_latency_ms": 6.360673000926909,
+   "cpu_throughput_per_s": 101.77684092126212
+  },
+  {
+   "model": "sTAB-Net (2 blocks)",
+   "n_features": 256,
+   "params": 314756,
+   "cpu_latency_ms": 3.309984999759763,
+   "cpu_throughput_per_s": 195.87114311406407
+  },
+  {
+   "model": "FT-Transformer",
+   "n_features": 256,
+   "params": 990724,
+   "cpu_latency_ms": 9.849619999840797,
+   "cpu_throughput_per_s": 50.38371891972787
+  },
+  {
+   "model": "TabM",
+   "n_features": 256,
+   "params": 813312,
+   "cpu_latency_ms": 0.9517399994365405,
+   "cpu_throughput_per_s": 2079.0377719150392
+  },
+  {
+   "model": "ResMLP",
+   "n_features": 256,
+   "params": 1124100,
+   "cpu_latency_ms": 1.2960069998371182,
+   "cpu_throughput_per_s": 26448.242750704492
+  },
+  {
+   "model": "sTAB-Net",
+   "n_features": 512,
+   "params": 612228,
+   "cpu_latency_ms": 13.427668000076665,
+   "cpu_throughput_per_s": 35.64624903957111
+  },
+  {
+   "model": "sTAB-Net (2 blocks)",
+   "n_features": 512,
+   "params": 413060,
+   "cpu_latency_ms": 6.8598479992942885,
+   "cpu_throughput_per_s": 67.30400906137966
+  },
+  {
+   "model": "FT-Transformer",
+   "n_features": 512,
+   "params": 1089028,
+   "cpu_latency_ms": 25.600052998925094,
+   "cpu_throughput_per_s": 16.095894593711712
+  },
+  {
+   "model": "TabM",
+   "n_features": 512,
+   "params": 952576,
+   "cpu_latency_ms": 1.1001529992427095,
+   "cpu_throughput_per_s": 1637.944834813183
+  },
+  {
+   "model": "ResMLP",
+   "n_features": 512,
+   "params": 1189636,
+   "cpu_latency_ms": 1.2953995001225849,
+   "cpu_throughput_per_s": 26336.521911563064
+  }
+ ]
+}

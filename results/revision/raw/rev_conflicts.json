@@ -1,0 +1,68 @@
+{
+ "MobileSDNnet": {
+  "n": 17759,
+  "n_conflicting": 0,
+  "share": 0.0,
+  "per_class": {},
+  "class_totals": {
+   "Normal": 6806,
+   "TCP": 3739,
+   "UDP": 3617,
+   "ICMP": 3597
+  },
+  "pairs": {},
+  "ceiling_acc": 1.0,
+  "ceiling_macro_f1": 1.0
+ },
+ "SDN_SCADAnet": {
+  "n": 5652,
+  "n_conflicting": 749,
+  "share": 0.13251946213729654,
+  "per_class": {
+   "UDP": 407,
+   "Normal": 342
+  },
+  "class_totals": {
+   "UDP": 1584,
+   "TCP": 1476,
+   "Normal": 1404,
+   "ICMP": 1188
+  },
+  "pairs": {
+   "Normal / UDP": 749
+  },
+  "ceiling_acc": 0.9444444444444444,
+  "ceiling_macro_f1": 0.9474066334218268
+ },
+ "InSDN": {
+  "n": 44118,
+  "n_conflicting": 0,
+  "share": 0.0,
+  "per_class": {},
+  "class_totals": {
+   "Normal": 11404,
+   "DDoS": 11086,
+   "Probe": 10904,
+   "DoS": 10724
+  },
+  "pairs": {},
+  "ceiling_acc": 1.0,
+  "ceiling_macro_f1": 1.0
+ },
+ "SDNMV": {
+  "n": 42933,
+  "n_conflicting": 0,
+  "share": 0.0,
+  "per_class": {},
+  "class_totals": {
+   "Normal": 13927,
+   "SYN": 9870,
+   "ICMP": 7959,
+   "UDP": 7457,
+   "SYN-LowRate": 3720
+  },
+  "pairs": {},
+  "ceiling_acc": 1.0,
+  "ceiling_macro_f1": 1.0
+ }
+}

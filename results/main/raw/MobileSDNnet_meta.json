@@ -1,0 +1,58 @@
+{
+ "n": 17759,
+ "n_features": 21,
+ "classes": [
+  "icmp_flood",
+  "normal",
+  "tcp_flood",
+  "udp_flood"
+ ],
+ "class_counts": [
+  3597,
+  6806,
+  3739,
+  3617
+ ],
+ "n_test_session": 0,
+ "test_session_counts": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "dropped": [
+  "ifindex",
+  "of_dpid",
+  "ifname",
+  "ifdirection",
+  "ifoperstatus",
+  "ifadminstatus",
+  "iftype",
+  "of_port",
+  "ifspeed"
+ ],
+ "counters": [],
+ "features": [
+  "mn_bytes",
+  "ifinucastpkts",
+  "ifoututilization",
+  "ifoutpkts",
+  "ifindiscards",
+  "ifoutucastpkts",
+  "ifinutilization",
+  "ifinoctets",
+  "ifoutoctets",
+  "ifinpkts",
+  "ovs_dp_missrate",
+  "app_usertime",
+  "app_systemtime",
+  "ovs_dp_hits",
+  "ovs_dp_masks",
+  "ovs_dp_hitrate",
+  "app_mem_used",
+  "ovs_dp_maskhitsperpacket",
+  "ovs_mask_hits",
+  "ovs_dp_flows",
+  "ovs_dp_misses"
+ ]
+}

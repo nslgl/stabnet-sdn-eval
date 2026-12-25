@@ -1,0 +1,77 @@
+experiment,model,dataset,best_epoch
+hp,sTAB d=128 L=1 h=1,InSDN,4.0
+hp,sTAB d=128 L=1 h=1,MobileSDNnet,2.0
+hp,sTAB d=128 L=1 h=1,SDNMV,8.0
+hp,sTAB d=128 L=1 h=1,SDN_SCADAnet,1.0
+hp,sTAB d=128 L=2 h=1,InSDN,5.0
+hp,sTAB d=128 L=2 h=1,MobileSDNnet,2.0
+hp,sTAB d=128 L=2 h=1,SDNMV,8.0
+hp,sTAB d=128 L=2 h=1,SDN_SCADAnet,1.0
+hp,sTAB d=128 L=4 h=1,InSDN,12.0
+hp,sTAB d=128 L=4 h=1,MobileSDNnet,2.0
+hp,sTAB d=128 L=4 h=1,SDNMV,5.0
+hp,sTAB d=128 L=4 h=1,SDN_SCADAnet,1.0
+hp,sTAB d=128 L=4 h=2,InSDN,5.0
+hp,sTAB d=128 L=4 h=2,MobileSDNnet,1.0
+hp,sTAB d=128 L=4 h=2,SDNMV,8.0
+hp,sTAB d=128 L=4 h=2,SDN_SCADAnet,1.0
+hp,sTAB d=128 L=4 h=4,InSDN,6.0
+hp,sTAB d=128 L=4 h=4,MobileSDNnet,3.0
+hp,sTAB d=128 L=4 h=4,SDNMV,5.0
+hp,sTAB d=128 L=4 h=4,SDN_SCADAnet,1.0
+hp,sTAB d=128 L=4 h=8,InSDN,5.0
+hp,sTAB d=128 L=4 h=8,MobileSDNnet,2.0
+hp,sTAB d=128 L=4 h=8,SDNMV,10.0
+hp,sTAB d=128 L=4 h=8,SDN_SCADAnet,1.0
+hp,sTAB d=256 L=1 h=1,InSDN,3.0
+hp,sTAB d=256 L=1 h=1,MobileSDNnet,3.0
+hp,sTAB d=256 L=1 h=1,SDNMV,7.0
+hp,sTAB d=256 L=1 h=1,SDN_SCADAnet,1.0
+hp,sTAB d=256 L=2 h=1,InSDN,8.0
+hp,sTAB d=256 L=2 h=1,MobileSDNnet,6.0
+hp,sTAB d=256 L=2 h=1,SDNMV,5.0
+hp,sTAB d=256 L=2 h=1,SDN_SCADAnet,4.0
+hp,sTAB d=256 L=4 h=1,InSDN,8.0
+hp,sTAB d=256 L=4 h=1,MobileSDNnet,6.0
+hp,sTAB d=256 L=4 h=1,SDNMV,7.0
+hp,sTAB d=256 L=4 h=1,SDN_SCADAnet,6.0
+hp,sTAB d=64 L=1 h=1,InSDN,6.0
+hp,sTAB d=64 L=1 h=1,MobileSDNnet,4.0
+hp,sTAB d=64 L=1 h=1,SDNMV,8.0
+hp,sTAB d=64 L=1 h=1,SDN_SCADAnet,2.0
+hp,sTAB d=64 L=2 h=1,InSDN,1.0
+hp,sTAB d=64 L=2 h=1,MobileSDNnet,4.0
+hp,sTAB d=64 L=2 h=1,SDNMV,5.0
+hp,sTAB d=64 L=2 h=1,SDN_SCADAnet,2.0
+hp,sTAB d=64 L=4 h=1,InSDN,1.0
+hp,sTAB d=64 L=4 h=1,MobileSDNnet,4.0
+hp,sTAB d=64 L=4 h=1,SDNMV,8.0
+hp,sTAB d=64 L=4 h=1,SDN_SCADAnet,1.0
+matched,sTAB-Net,InSDN,9.5
+matched,sTAB-Net,MobileSDNnet,2.5
+matched,sTAB-Net,SDNMV,5.0
+matched,sTAB-Net,SDN_SCADAnet,1.0
+matched,sTAB-Net / no attention,InSDN,9.0
+matched,sTAB-Net / no attention,MobileSDNnet,8.0
+matched,sTAB-Net / no attention,SDNMV,11.5
+matched,sTAB-Net / no attention,SDN_SCADAnet,2.5
+matched,"sTAB-Net / no attention, FFN x3 (param-matched)",InSDN,12.0
+matched,"sTAB-Net / no attention, FFN x3 (param-matched)",MobileSDNnet,7.5
+matched,"sTAB-Net / no attention, FFN x3 (param-matched)",SDNMV,11.0
+matched,"sTAB-Net / no attention, FFN x3 (param-matched)",SDN_SCADAnet,1.5
+regular,sTAB-Net / dropout 0.4,InSDN,8.0
+regular,sTAB-Net / dropout 0.4,MobileSDNnet,1.0
+regular,sTAB-Net / dropout 0.4,SDNMV,5.0
+regular,sTAB-Net / dropout 0.4,SDN_SCADAnet,3.0
+regular,sTAB-Net / dropout 0.4 + wd 1e-2 + lr 3e-4,InSDN,7.0
+regular,sTAB-Net / dropout 0.4 + wd 1e-2 + lr 3e-4,MobileSDNnet,3.0
+regular,sTAB-Net / dropout 0.4 + wd 1e-2 + lr 3e-4,SDNMV,6.0
+regular,sTAB-Net / dropout 0.4 + wd 1e-2 + lr 3e-4,SDN_SCADAnet,1.0
+regular,sTAB-Net / lr 1e-4,InSDN,1.0
+regular,sTAB-Net / lr 1e-4,MobileSDNnet,11.0
+regular,sTAB-Net / lr 1e-4,SDNMV,9.0
+regular,sTAB-Net / lr 1e-4,SDN_SCADAnet,2.0
+regular,sTAB-Net / weight decay 1e-2,InSDN,7.0
+regular,sTAB-Net / weight decay 1e-2,MobileSDNnet,2.0
+regular,sTAB-Net / weight decay 1e-2,SDNMV,7.0
+regular,sTAB-Net / weight decay 1e-2,SDN_SCADAnet,1.0

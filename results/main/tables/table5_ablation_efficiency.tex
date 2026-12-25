@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\caption{Ablation and efficiency. Params/latency measured on InSDN (single CPU thread, batch size 1); macro-F1 under blocked CV.}
+\label{tab:ablation}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Model & Params & CPU latency (ms/sample) & Train time (s) & SD-VANET & SD-SCADA & InSDN & SDN-MV & Mean macro-F1 \\
+\midrule
+sTAB-Net & 440,580 & 2.82 & 45.2 & 0.885 & 0.381 & 0.960 & 0.913 & 0.784 \\
+sTAB-Net / 4 heads & 440,580 & 2.49 & 47.9 & 0.870 & 0.369 & 0.948 & 0.915 & 0.775 \\
+sTAB-Net / [CLS] pooling & 440,708 & 2.65 & 46.6 & 0.866 & 0.406 & 0.939 & 0.920 & 0.783 \\
+sTAB-Net / no feature emb. & 432,260 & 2.63 & 47.3 & 0.890 & 0.401 & 0.937 & 0.908 & 0.784 \\
+sTAB-Net / no attention & 175,364 & 1.02 & 14.0 & 0.888 & 0.356 & 0.946 & 0.913 & 0.776 \\
+sTAB-Net / 2 blocks & 241,412 & 1.47 & 22.6 & 0.869 & 0.404 & 0.973 & 0.910 & 0.789 \\
+FT-Transformer & 917,380 & 2.95 & 88.6 & 0.868 & 0.397 & 0.969 & 0.916 & 0.788 \\
+TabM & 709,408 & 0.85 & 19.6 & 0.872 & 0.436 & 0.953 & 0.899 & 0.790 \\
+ResMLP & 1,075,204 & 1.23 & 10.5 & 0.872 & 0.413 & 0.944 & 0.909 & 0.784 \\
+DeepMLP & 200,324 & 0.23 & 4.2 & 0.871 & 0.333 & 0.932 & 0.899 & 0.759 \\
+WinTransformer & 2,131,460 & 2.48 & 39.7 & 0.869 & 0.464 & 0.949 & 0.807 & 0.772 \\
+WinGRU & 75,652 & 0.68 & 3.5 & 0.881 & 0.442 & 0.941 & 0.863 & 0.782 \\
+SCARF-MLP & 346,884 & 0.13 & 8.8 & 0.873 & 0.386 & 0.910 & 0.916 & 0.771 \\
+RealMLP & – & 75.23 & 118.9 & 0.868 & 0.534 & 0.963 & 0.920 & 0.821 \\
+LogReg & – & 0.16 & 1.9 & 0.916 & 0.459 & 0.871 & 0.892 & 0.785 \\
+RandomForest & – & 16.56 & 2.3 & 0.867 & 0.526 & 0.907 & 0.910 & 0.803 \\
+XGBoost & – & 0.61 & 4.3 & 0.850 & 0.512 & 0.919 & 0.909 & 0.798 \\
+LightGBM & – & 1.18 & 4.1 & 0.861 & 0.472 & 0.930 & 0.909 & 0.793 \\
+CatBoost & – & 0.79 & 13.8 & 0.867 & 0.485 & 0.931 & 0.910 & 0.798 \\
+\bottomrule
+\end{tabular}
+\end{table}
